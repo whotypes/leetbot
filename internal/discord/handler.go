@@ -825,14 +825,14 @@ type RestartRequest struct {
 }
 
 type Handler struct {
-	problemsData     *data.ProblemsByCompany
-	prefix           string
-	reconnectChan    chan RestartRequest
-	session          *discordgo.Session
-	sessionMutex     sync.RWMutex
-	enabledChannels  map[string]bool // tracks which channels leetbot is enabled in
-	channelsMutex    sync.RWMutex    // protects enabledChannels map
-	analytics        *analytics.Recorder
+	problemsData    *data.ProblemsByCompany
+	prefix          string
+	reconnectChan   chan RestartRequest
+	session         *discordgo.Session
+	sessionMutex    sync.RWMutex
+	enabledChannels map[string]bool // tracks which channels leetbot is enabled in
+	channelsMutex   sync.RWMutex    // protects enabledChannels map
+	analytics       *analytics.Recorder
 }
 
 const (
@@ -847,7 +847,7 @@ var preInitializedChannels = []string{
 	"1242309460689424504", // production channel 3
 	"971974276859170886",  // production channel 4
 	"905854653571420190",  // production channel 5
-	"1431649138084155403",          // test channel
+	"1431649138084155403", // test channel
 }
 
 func NewHandler(problemsData *data.ProblemsByCompany, prefix string, analytics *analytics.Recorder) *Handler {
@@ -1267,12 +1267,11 @@ func (h *Handler) createHelpPaginator(isAdmin bool) *Paginator {
 				// Page 1: Basic Commands
 				embed.Title = "Basic Commands"
 				embed.Color = 0x5865F2
-				embed.Description = fmt.Sprintf(`**Text Commands (prefix: %s):**
-• **%sproblems <company> [timeframe]** - Show interview problems
+				embed.Description = `**Commands:**
+• **/problems** - Show interview problems for a company
+• **/help** - Show this help message
 
-**Slash Commands:**
-• **/problems** - Show interview problems (with dropdown options)
-• **/help** - Show this help message`, h.prefix, h.prefix)
+Choose a company in **/problems**. Add a timeframe when you want a specific window.`
 
 				embed.Footer = &discordgo.MessageEmbedFooter{
 					Text: "Page 1/2 • Use the buttons below to navigate",

@@ -119,7 +119,11 @@ func main() {
 		log.Printf("Finished registering slash commands")
 	})
 
-	dg.Identify.Intents = discordgo.IntentsGuildMessages | discordgo.IntentsMessageContent
+	// message content is privileged, and this application does not have it.
+	// requesting it makes discord close the gateway with "disallowed intent(s)".
+	// slash commands arrive as interactions, so the unprivileged set is enough.
+	dg.Identify.Intents = discordgo.IntentsAllWithoutPrivileged
+	log.Println("gateway intents exclude message content; use /problems and /help")
 
 	err = dg.Open()
 	if err != nil {
